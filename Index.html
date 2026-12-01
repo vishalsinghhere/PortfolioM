@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishal Singh — AI &amp; Data Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0f;--panel:#111319;--line:#1f222b;--text:#f1f2f5;--mute:#878b97;--acc:#6d7bf2;--pass:#52d394;--warn:#d9b44a;--grid:rgba(255,255,255,.022);color-scheme:dark;
+--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--sans:'Inter',system-ui,-apple-system,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fa;--panel:#fff;--line:#dfe2e8;--text:#14161b;--mute:#5f6674;--acc:#4f5fe8;--pass:#0e9f6e;--grid:rgba(0,0,0,.035);color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);overflow-x:hidden;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.glow{position:absolute;left:0;right:0;top:50px;height:620px;pointer-events:none;z-index:0;
+background:radial-gradient(520px 250px at 70% 12%,rgba(125,108,235,.42),transparent 72%),radial-gradient(760px 480px at 56% 52%,rgba(62,72,176,.30),transparent 72%)}
+.float{position:fixed;font:12px var(--mono);color:var(--mute);pointer-events:none;z-index:0;white-space:nowrap;opacity:0;animation:drift 16s linear infinite}
+@keyframes drift{0%{transform:translateY(20px);opacity:0}20%,80%{opacity:.13}100%{transform:translateY(-90px);opacity:0}}
+.w{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+.top{border-bottom:1px solid var(--line);position:relative;z-index:1}
+.top .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;font:400 13px var(--mono);color:var(--mute)}
+.top b{color:var(--text);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(82,211,148,.32);background:rgba(82,211,148,.08);color:var(--pass);border-radius:99px;padding:4px 13px;font:400 13px var(--mono)}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pass);animation:pu 2s infinite}
+@keyframes pu{50%{opacity:.3}}
+.hero{display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:start;padding:60px 0 40px}
+.eyebrow{font:400 12px var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}.eyebrow i{color:var(--acc);font-style:normal}
+h1{font-size:clamp(34px,3.2vw,47px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 15px;font-weight:700}
+.sub{font-size:21px;line-height:1.15;letter-spacing:-.01em;color:#868ca4;font-weight:500;margin:0 0 18px}
+.lede{font-size:16px;line-height:1.9;color:var(--mute);max-width:545px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 15px var(--sans);padding:10px 20px;border-radius:6px;border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .15s,border-color .15s;line-height:1.5}
+.btn.m{background:var(--acc);border-color:var(--acc);color:#0a0b0f}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.sc{padding:22px 23px 24px}
+.sc .hd{display:flex;justify-content:space-between;font:400 11px var(--mono);letter-spacing:.12em;color:var(--mute);margin-bottom:19px}
+.sc .hd b{color:var(--pass);font-size:13px;letter-spacing:.03em}
+.row{margin-bottom:17px}.row:last-child{margin-bottom:0}
+.row .t{display:flex;justify-content:space-between;font:400 12.5px/16px var(--mono);color:var(--mute);margin-bottom:8px;gap:10px}
+.trk{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.fl{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#d9b44a,#52d394);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.sec{padding:40px 0 35px}
+.lab{font:400 12px var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
+.q{border:1px solid var(--line);border-radius:8px;padding:14px 17px;font:400 14px/19px var(--mono);color:var(--mute);background:#0d0f14;min-height:47px}
+.q span{color:var(--acc)}.q u{display:inline-block;width:6px;height:15px;background:var(--acc);vertical-align:-3px;margin-left:5px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.chip{font:400 12.5px var(--mono);color:#989ca8;background:none;border:1px solid #272a33;border-radius:99px;padding:5px 13px;cursor:pointer;transition:.15s}
+.chip:hover,.chip.on{color:var(--text);border-color:var(--acc);background:rgba(109,123,242,.12)}
+h2{font:400 14px var(--mono);letter-spacing:.07em;margin:0 0 24px;text-transform:uppercase}h2 small{font:400 12.5px var(--mono);letter-spacing:0;color:var(--mute);text-transform:none;margin-left:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tc{padding:24px 23px 22px;cursor:pointer;transition:transform .2s,border-color .2s}
+.tc:hover{transform:translateY(-3px);border-color:#3a3f55}
+.tc[hidden]{display:none}
+.tc .h{display:flex;justify-content:space-between;align-items:flex-start;font:400 12px var(--mono);color:var(--mute);margin-bottom:6px}
+.bd{font:700 12px var(--mono);letter-spacing:.08em;padding:4px 8px;border-radius:4px;border:1px solid;text-transform:uppercase}
+.bd.live{color:var(--pass);border-color:rgba(82,211,148,.35);background:rgba(82,211,148,.09)}
+.bd.bench{color:#7b8cf2;border-color:rgba(109,123,242,.4);background:rgba(109,123,242,.1)}
+.bd.wip{color:var(--warn);border-color:rgba(217,180,74,.4);background:rgba(217,180,74,.09)}
+.tc h3{font-size:18px;font-weight:500;margin:0 0 12px;letter-spacing:-.01em}
+.tc p{color:var(--mute);margin:0 0 16px;font-size:13.5px;line-height:1.7}
+.met{display:flex;flex-wrap:wrap;gap:10px 26px}.met b{display:block;font:700 18px var(--mono)}.met span{font:400 11px var(--mono);color:var(--mute)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.more>div{overflow:hidden}
+.tc.open .more{grid-template-rows:1fr}
+.log{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font:400 12px/1.7 var(--mono);color:var(--mute)}.log em{color:var(--warn);font-style:normal}.log b{color:var(--text)}
+.lk{margin-top:10px;color:var(--acc)}
+.inc{display:grid;grid-template-columns:70px 1fr auto;gap:6px 18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.inc .i{font:400 12px var(--mono);color:var(--mute)}.inc p{margin:2px 0 0;color:var(--mute);font-size:13px}.inc .s{font:400 12px var(--mono);color:var(--pass)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tg{font:400 11.5px var(--mono);font-style:normal;color:#989ca8;border:1px solid #272a33;border-radius:99px;padding:3px 10px}.lk a{color:var(--acc);text-decoration:none}
+.sk{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:16px;align-items:center;font:400 12.5px var(--mono);margin:12px 0;color:var(--mute)}
+.sum{padding:20px 24px;font:400 13px/2 var(--mono);color:var(--mute);margin-top:10px}.sum b{color:var(--pass)}
+footer{display:flex;gap:24px;flex-wrap:wrap;padding:36px 0 70px;font:400 13px var(--mono)}footer a{color:var(--acc);text-decoration:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:1fr}.inc{grid-template-columns:1fr}.sk{grid-template-columns:1fr}.sub br{display:none}.w{padding:0 18px}}
+#boot{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
+#boot .bl{width:min(640px,calc(100vw - 36px));min-height:133px;font:400 14px/26.5px var(--mono);color:#9a9ea8;white-space:pre;overflow:hidden}
+#boot span{color:#4fd9a0}
+.w,.glow{transition:opacity .7s}
+body.booting .w,body.booting .glow{opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}#boot{display:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<span class="float" style="left:3%;top:86%">cross-encoder rerank... ok</span>
+<span class="float" style="left:40%;top:92%;animation-delay:-5s">running adversarial suite... ok</span>
+<span class="float" style="left:66%;top:84%;animation-delay:-9s">verifying groundedness... ok</span>
+<span class="float" style="left:48%;top:80%;animation-delay:-3s">faithfulness check... ok</span>
+<span class="float" style="left:78%;top:88%;animation-delay:-12s">gate: no regressions found</span>
+<span class="float" style="left:18%;top:94%;animation-delay:-7s">judge agreement... 100%</span>
+
+<div class="top"><div class="w"><span>run <b>#0001</b> · agent <b>vishal-singh</b> · triggered on <b>portfolio_view</b></span><span class="pill">all checks passed</span></div></div>
+
+<div class="w">
+<section class="hero">
+<div>
+<div class="eyebrow">agent_under_test <i>::</i> profile</div>
+<h1>Vishal Singh</h1>
+<p class="sub">Data Analyst — Power BI, Python, ML,<br>and AI systems that turn data into decisions</p>
+<p class="lede">I build Power BI dashboards and AI projects — LLM pipelines, RAG, and machine learning models — focused on delivering data-driven insights that support smart business decisions.</p>
+<div class="btns"><a class="btn m" href="#cases">Inspect test cases ↓</a><a class="btn" href="/_blob/9e50254b235e2643fa20d678250ddd9e" target="_blank" rel="noopener" id="resume">View resume.pdf</a></div>
+</div>
+<div class="card sc">
+<div class="hd"><span>AGGREGATE SCORECARD</span><b>PASS</b></div>
+<div class="row"><div class="t"><span>Credit risk accuracy (XGBoost)</span><span data-to="84.44" data-dec="2">84.44%</span></div><div class="trk"><div class="fl" data-w="84.44" style="width:84.44%"></div></div></div>
+<div class="row"><div class="t"><span>Power BI dashboards built</span><span data-to="10" data-suf="+">10+</span></div><div class="trk"><div class="fl" data-w="100" style="width:100%"></div></div></div>
+<div class="row"><div class="t"><span>AI chatbots (Copilot Studio)</span><span data-to="3" data-suf="+">3+</span></div><div class="trk"><div class="fl" data-w="100" style="width:100%"></div></div></div>
+<div class="row"><div class="t"><span>Certifications completed</span><span data-to="3" data-suf="">3</span></div><div class="trk"><div class="fl" data-w="100" style="width:100%"></div></div></div>
+</div>
+</section>
+<hr>
+<section class="sec">
+<div class="lab">// retrieve by capability</div>
+<div class="q"><span>query&gt;</span> <em id="ty" style="font-style:normal"></em><u></u></div>
+<div class="chips" id="chips"></div>
+</section>
+<hr>
+<section class="sec" id="cases" style="padding-top:55px">
+<h2>Test cases <small>4 of 4 projects · click a card for the full case</small></h2>
+<div class="grid" id="grid">
+<article class="card tc" data-t="rag llms llm langchain chromadb whisper genai python">
+<div class="h"><span>TC-01 · rag / genai</span><span class="bd live">github</span></div>
+<h3>AI Video Assistant</h3>
+<p>Built an AI Video Assistant for transcription, summarization, and meeting insights using Whisper, LangChain &amp; Mistral AI. Features RAG-based semantic search with ChromaDB and multilingual support.</p>
+<div class="tags"><em class="tg">Python</em><em class="tg">Whisper</em><em class="tg">LangChain</em><em class="tg">RAG</em><em class="tg">ChromaDB</em><em class="tg">HuggingFace</em><em class="tg">yt-dlp</em><em class="tg">pydub</em></div>
+<div class="more"><div><div class="log"><b>Transcribe → summarize → search.</b><br>Whisper transcribes the audio, Mistral AI summarizes it and pulls out meeting insights, and ChromaDB powers semantic search over the transcript.<div class="lk"><a href="https://github.com/vishalsinghhere/AI-Video-Assistant-With-RAG" target="_blank" rel="noopener">github · source ↗</a></div></div></div></div>
+</article>
+<article class="card tc" data-t="power bi dashboard analytics marketing forecasting">
+<div class="h"><span>TC-02 · analytics / power bi</span><span class="bd bench">built</span></div>
+<h3>Advanced Marketing Performance &amp; Customer Analytics Dashboard</h3>
+<p>Built 3 interactive Power BI dashboards analyzing 119M+ revenue, 34M+ clicks &amp; 4M+ conversions. Features forecasting charts, KPI cards, ROI analysis, and drill-down filters by campaign, device, and gender.</p>
+<div class="met"><div><b>119M+</b><span>revenue analyzed</span></div><div><b>34M+</b><span>clicks</span></div><div><b>4M+</b><span>conversions</span></div></div>
+<div class="tags" style="margin-top:14px"><em class="tg">Power BI</em><em class="tg">Financial Impact &amp; Forecast</em><em class="tg">Marketing Performance Dashboard</em><em class="tg">Campaign Performance Overview</em><em class="tg">Customer Behavior &amp; Engagement</em></div>
+<div class="more"><div><div class="log"><b>3 interactive dashboards</b> with forecasting charts, KPI cards and ROI analysis, plus drill-down filters by campaign, device, and gender.</div></div></div>
+</article>
+<article class="card tc" data-t="nlp lstm tensorflow python machine learning">
+<div class="h"><span>TC-03 · nlp / lstm</span><span class="bd bench">built</span></div>
+<h3>AI-Powered Text Prediction System</h3>
+<p>LSTM-based next-word prediction using TensorFlow and NLP, giving context-based word suggestions from the input text.</p>
+<div class="met"><div><b>3000+</b><span>rows of data</span></div><div><b>LSTM</b><span>model</span></div></div>
+<div class="more"><div><div class="log"><b>Optimized preprocessing and sequence generation</b> to prepare input data for LSTM training and prediction.</div></div></div>
+</article>
+<article class="card tc" data-t="xgboost ml machine learning credit risk python">
+<div class="h"><span>TC-04 · ml / xgboost</span><span class="bd bench">built</span></div>
+<h3>Credit Risk Assessment Platform</h3>
+<p>XGBoost credit risk model that predicts loan approval outcomes and automates loan eligibility checks to cut manual screening.</p>
+<div class="met"><div><b>84.44%</b><span>accuracy</span></div><div><b>6,000+</b><span>applicant records</span></div><div><b>17</b><span>features</span></div></div>
+<div class="more"><div><div class="log"><b>Supports faster, data-driven lending decisions</b> using financial and demographic features.</div></div></div>
+</article>
+</div>
+</section>
+<hr>
+<section class="sec">
+<h2>Experience log</h2>
+<div class="inc"><span class="i">EXP-01</span><div><b>Data Analytics Intern · TechXoetic</b><p>Sep 2025 – Nov 2025. Built 10+ Power BI dashboards on customer behavior and financial trends, built 3+ Microsoft Copilot Studio chatbots to automate customer queries, automated routine data tasks, and joined client presentations and requirement-gathering sessions.</p></div><span class="s">done</span></div>
+<div class="inc"><span class="i">EXP-02</span><div><b>Data Analytics Intern · TechXoetic</b><p>Jun 2025 – Jul 2025. Designed and developed Power BI dashboards analyzing customer behavior and financial impact.</p></div><span class="s">done</span></div>
+<div class="inc"><span class="i">EDU-01</span><div><b>Bachelor of Computer Application</b><p>Poornima University, Jaipur · Aug 2023 – May 2026.</p></div><span class="s">done</span></div>
+</section>
+<hr>
+<section class="sec">
+<h2>Skills</h2>
+<div id="sk"></div>
+<div class="card sum">Power BI dashboards built <b>10+</b><br>AI chatbots built <b>3+</b><br>credit risk model accuracy <b>84.44%</b><br>certifications <b>3</b> · Deloitte Australia, Microsoft &amp; LinkedIn, Advanced NLP<br><b>[run complete]</b> 4/4 test cases passed inspection</div>
+</section>
+<footer><a href="https://github.com/vishalsinghhere" target="_blank" rel="noopener">GitHub</a><a href="#">LinkedIn</a><a href="mailto:vishal.careerr@gmail.com">vishal.careerr@gmail.com</a><span style="color:var(--mute)">Jaipur, India</span></footer>
+</div>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bootLines=[['$ agentsentinel run --target=vishal-singh --suite=portfolio',''],['> loading agent profile... ','OK'],['> executing 4 test cases...',''],['> aggregating scores... ','OK'],['> run complete \u2014 status: ','PASS']];
+function boot(){
+if(rm){runAnim();return}
+var o=document.createElement('div');o.id='boot';var pre=document.createElement('div');pre.className='bl';o.appendChild(pre);document.body.appendChild(o);document.body.classList.add('booting');
+var i=0,fin=false;
+function done(){if(fin)return;fin=true;o.style.opacity=0;document.body.classList.remove('booting');runAnim();setTimeout(function(){o.remove()},600)}
+o.onclick=done;
+(function next(){if(fin)return;if(i>=bootLines.length)return void setTimeout(done,350);
+var L=bootLines[i++],row=document.createElement('div');pre.appendChild(row);var c=0;
+(function t(){if(fin)return;row.textContent=L[0].slice(0,++c);if(c<L[0].length)return void setTimeout(t,7);
+if(L[1]){setTimeout(function(){var s=document.createElement('span');s.textContent=L[1];row.appendChild(s);setTimeout(next,130)},110)}else setTimeout(next,150)})()})()}
+setTimeout(boot,0);
+var ph=['show me projects with RAG, LLMs and semantic search','which projects use machine learning on real data?','find work with Power BI dashboards and AI chatbots'],ty=document.getElementById('ty');
+if(rm){ty.textContent=ph[0]}else{var p=0,c=0,d=1;(function t(){var s=ph[p];c+=d;ty.textContent=s.slice(0,c);
+if(d===1&&c===s.length){d=-1;return void setTimeout(t,3500)}if(d===-1&&c===0){d=1;p=(p+1)%ph.length}setTimeout(t,d===1?40:14)})()}
+var cards=[].slice.call(document.querySelectorAll('.tc'));
+cards.forEach(function(x){x.onclick=function(){x.classList.toggle('open')};[].forEach.call(x.querySelectorAll('a'),function(a){a.onclick=function(e){e.stopPropagation()}})});
+var ch=document.getElementById('chips'),cur='';
+['Python','RAG LLMs','NLP','Machine Learning','Power BI','XGBoost'].forEach(function(n){var b=document.createElement('button');b.className='chip';b.textContent=n;
+b.onclick=function(){cur=cur===n?'':n;[].forEach.call(ch.children,function(k){k.classList.toggle('on',k.textContent===cur)});
+var w=cur.toLowerCase().split(' ');cards.forEach(function(x){x.hidden=cur&&!w.some(function(a){return x.dataset.t.indexOf(a)>-1})})};ch.appendChild(b)});
+var S=[['data_analysis',['EDA','ETL','Data Cleaning','Statistics']],['programming',['Python','SQL']],['visualization',['Power BI','Matplotlib','Seaborn']],['ml_and_ai',['Machine Learning','NLP','LLMs','RAG','Generative AI']],['libraries',['NumPy','Pandas','Scikit-learn','TensorFlow']]];
+document.getElementById('sk').innerHTML=S.map(function(s){return '<div class="sk"><span>'+s[0]+'</span><div class="tags">'+s[1].map(function(i){return '<em class="tg">'+i+'</em>'}).join('')+'</div></div>'}).join('');
+function cnt(n){var to=+n.dataset.to,dec=+(n.dataset.dec||0),s=performance.now();(function f(t){var q=Math.min((t-s)/1400,1);n.textContent=(to*(1-Math.pow(1-q,3))).toFixed(dec)+(n.dataset.suf!==undefined?n.dataset.suf:'%');if(q<1)requestAnimationFrame(f)})(s)}
+function runAnim(){if(!rm&&'IntersectionObserver' in window){
+var bars=document.querySelectorAll('.fl');bars.forEach(function(b){b.style.width='0'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var x=e.target;
+if(x.dataset.to)cnt(x);else x.style.width=x.dataset.w+'%';io.unobserve(x)})},{threshold:.4});
+bars.forEach(function(b){io.observe(b)});document.querySelectorAll('[data-to]').forEach(function(n){io.observe(n)})}}
+})();
+</script>
+</body>
+</html>

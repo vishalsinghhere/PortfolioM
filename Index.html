@@ -107,6 +107,46 @@ footer{display:flex;gap:24px;flex-wrap:wrap;padding:36px 0 70px;font:400 13px va
 .cr .ct{text-align:right;color:var(--mute)}.cr .ct b{color:var(--text);font-weight:700}
 @media (max-width:700px){.cr{grid-template-columns:1fr 44px;padding:10px 16px;gap:8px}.cr .trk{grid-column:1/3;order:3}}
 .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.mini{position:relative;display:flex;margin-top:20px}
+.mini:before{content:'';position:absolute;left:0;right:0;top:6px;border-top:1px dashed #2c303b}
+.mn{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:400 10.5px var(--mono);color:#5d6270;transition:color 1.2s}
+.mn span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+.mn i{width:13px;height:13px;border-radius:4px;border:1px solid #333847;background:var(--panel);transition:background 1.2s,border-color 1.2s,box-shadow 1.2s}
+.mn.on{color:var(--pass)}
+.mn.on i{background:var(--pass);border-color:var(--pass);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(82,211,148,.35)}50%{box-shadow:0 0 14px rgba(82,211,148,.75)}}
+.pl{margin:2px 0 22px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.plt{font:400 13.5px var(--sans);color:#cfd2d9;margin:0 0 15px}
+.mini{margin-top:0}
+.mini:before{top:5px}
+.mn{background:none;border:0;padding:0;cursor:pointer;gap:0;height:11px}
+.mn:after{content:'';position:absolute;inset:-9px 18%}
+.mn i{width:11px;height:11px;border-radius:3.5px;border:1.5px solid #2f333d;background:var(--panel);outline:4px solid var(--panel)}
+.mn:hover i{border-color:var(--pass)}
+.tc[data-case]:after{content:none}
+.tc .tags{display:none}
+.tc{padding:23px 23px 22px}
+.tc .h{font-size:12px;margin-bottom:8px}
+.tc h3{font-size:19px;font-weight:600;margin:0 0 14px}
+.tc p{font-size:14px;line-height:1.88;margin:0 0 20px}
+.plt{font-size:14.5px}
+.mn{height:10px}.mn i{width:10px;height:10px;border-radius:3px}
+.mini:before{top:4.5px}
+.met{gap:12px 20px}.met b{font-size:17px}.met span{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#6d717c}
+.tc{transition:transform .25s,border-color .25s,box-shadow .3s,background .25s}
+.tc:hover{transform:translateY(-2px);border-color:#3e4159;box-shadow:none}
+.qb{margin:2px 0 24px}
+.qb .qt{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--mute);margin-bottom:11px}.qb .qt b{color:var(--text);font-weight:700}
+.qb .qr{position:relative;height:4px;border-radius:2px;background:linear-gradient(90deg,#4a2a30 0,#4a2a30 22%,#4a4224 42%,#4a4224 58%,#1f3d30 78%,#1f3d30 100%)}
+.qb .qm{position:absolute;left:0;top:-6px;width:2px;height:16px;border-radius:1px;background:#e8eaef;transform:translateX(-1px);transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.fb{display:block;background:none;border:0;padding:0;margin-top:16px;color:#7b8cf2;font:400 13px var(--mono);cursor:pointer}
+.fb:hover{color:var(--text)}
+.fc{display:none;margin-top:12px;border:1px dashed #2c303b;border-radius:8px;padding:12px 14px;font:400 12.5px/1.65 var(--mono);color:var(--mute)}
+.fc.on{display:block}
+.fc b{display:block;margin-top:9px;color:var(--acc);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.fc b:first-child{margin-top:0}
+.lks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.lks a{font:400 13.5px var(--mono);color:#a3a7b3;text-decoration:none;border-bottom:1px solid #3a3e4a;padding-bottom:1px;transition:.15s}
+.lks a:hover{color:var(--text);border-color:var(--acc)}
 body.lock{overflow:hidden}
 .tc[data-case]:after{content:'view full case →';display:block;margin-top:14px;font:400 12px var(--mono);color:var(--acc)}
 #boot{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
@@ -153,13 +193,13 @@ body.booting .w,body.booting .glow{opacity:0}
 </section>
 <hr>
 <section class="sec" id="cases" style="padding-top:55px">
-<h2>Test cases <small>5 of 5 projects · click a card for the full case</small></h2>
+<h2>Test cases <small>6 of 6 projects · click a card for the full case</small></h2>
 <div class="grid" id="grid">
 <article class="card tc" data-case="video" data-t="rag llms llm langchain chromadb whisper genai python">
 <div class="h"><span>TC-01 · rag / genai</span><span class="bd live">github</span></div>
 <h3>AI Video Assistant</h3>
 <p>Built an AI Video Assistant for transcription, summarization, and meeting insights using Whisper, LangChain &amp; Mistral AI. Features RAG-based semantic search with ChromaDB and multilingual support.</p>
-<div class="tags"><em class="tg">Python</em><em class="tg">Whisper</em><em class="tg">LangChain</em><em class="tg">RAG</em><em class="tg">ChromaDB</em><em class="tg">HuggingFace</em><em class="tg">yt-dlp</em><em class="tg">pydub</em></div>
+<div class="met"><div><b>Whisper</b><span>transcription</span></div><div><b>RAG</b><span>semantic search</span></div><div><b>8</b><span>technologies</span></div></div>
 <div class="more"><div><div class="log"><b>Transcribe → summarize → search.</b><br>Whisper transcribes the audio, Mistral AI summarizes it and pulls out meeting insights, and ChromaDB powers semantic search over the transcript.<div class="lk"><a href="https://github.com/vishalsinghhere/AI-Video-Assistant-With-RAG" target="_blank" rel="noopener">github · source ↗</a></div></div></div></div>
 </article>
 <article class="card tc" data-case="marketing" data-t="power bi dashboard analytics marketing forecasting">
@@ -194,6 +234,13 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="tags" style="margin-top:14px"><em class="tg">Python</em><em class="tg">XGBoost</em><em class="tg">Streamlit</em><em class="tg">Pandas</em><em class="tg">Seaborn</em><em class="tg">Matplotlib</em><em class="tg">scikit-learn</em></div>
 <div class="more"><div><div class="log"><b>Fintech-themed Streamlit interface</b> for a clear, interactive experience.<div class="lk"><a href="https://loaniq0.streamlit.app/" target="_blank" rel="noopener">live demo ↗</a></div></div></div></div>
 </article>
+<article class="card tc" data-case="recsys" data-t="recommendation tf-idf scikit-learn pandas python streamlit machine learning">
+<div class="h"><span>TC-06 · recsys / tf-idf</span><span class="bd live">live</span></div>
+<h3>Digital Content Recommendation Engine</h3>
+<p>A movie recommendation system built with Python, Pandas and Scikit-learn that suggests similar movies based on content similarity, using TF-IDF and cosine similarity.</p>
+<div class="met"><div><b>5000+</b><span>rows of data</span></div><div><b>TF-IDF</b><span>+ cosine similarity</span></div></div>
+<div class="tags" style="margin-top:14px"><em class="tg">Python</em><em class="tg">Pandas</em><em class="tg">Scikit-learn</em><em class="tg">TF-IDF</em><em class="tg">Cosine Similarity</em><em class="tg">Streamlit</em></div>
+</article>
 </div>
 </section>
 <hr>
@@ -205,7 +252,7 @@ body.booting .w,body.booting .glow{opacity:0}
 </section>
 <hr>
 <section class="sec">
-<h2>Skill coverage <small>capability usage across 5 projects</small></h2>
+<h2>Skill coverage <small>capability usage across 6 projects</small></h2>
 <div class="leg"><span><i class="sq core"></i>core — used in most of my work</span><span><i class="sq applied"></i>applied — recurring, project-proven</span><span><i class="sq special"></i>specialized — deliberate deep focus</span></div>
 <div class="card cov" id="cov"></div>
 </section>
@@ -213,7 +260,7 @@ body.booting .w,body.booting .glow{opacity:0}
 <section class="sec">
 <h2>Skills</h2>
 <div id="sk"></div>
-<div class="card sum">Power BI dashboards built <b>10+</b><br>AI chatbots built <b>3+</b><br>loan approval accuracy <b>84.44%</b><br>certifications <b>3</b> · Deloitte Australia, Microsoft &amp; LinkedIn, Advanced NLP<br><b>[run complete]</b> 5/5 test cases passed inspection</div>
+<div class="card sum">Power BI dashboards built <b>10+</b><br>AI chatbots built <b>3+</b><br>loan approval accuracy <b>84.44%</b><br>certifications <b>3</b> · Deloitte Australia, Microsoft &amp; LinkedIn, Advanced NLP<br><b>[run complete]</b> 6/6 test cases passed inspection</div>
 </section>
 <footer><a href="https://github.com/vishalsinghhere" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vishal-singh-here/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:vishal.careerr@gmail.com">vishal.careerr@gmail.com</a><span style="color:var(--mute)">Jaipur, India</span></footer>
 </div>
@@ -221,7 +268,7 @@ body.booting .w,body.booting .glow{opacity:0}
 <script>
 (function(){
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var bootLines=[['$ agentsentinel run --target=vishal-singh --suite=portfolio',''],['> loading agent profile... ','OK'],['> executing 5 test cases...',''],['> aggregating scores... ','OK'],['> run complete \u2014 status: ','PASS']];
+var bootLines=[['$ agentsentinel run --target=vishal-singh --suite=portfolio',''],['> loading agent profile... ','OK'],['> executing 6 test cases...',''],['> aggregating scores... ','OK'],['> run complete \u2014 status: ','PASS']];
 function boot(){
 if(rm){runAnim();return}
 var o=document.createElement('div');o.id='boot';var pre=document.createElement('div');pre.className='bl';o.appendChild(pre);document.body.appendChild(o);document.body.classList.add('booting');
@@ -267,28 +314,47 @@ stages:[['salary','Salary distribution KPIs across departments and job roles.'],
 stack:['Power BI','HR Analytics','Business Intelligence','KPI Analysis','Data Visualization','Data Analysis'],
 why:'HR data holds questions leaders actually ask: who is leaving, is pay fair, is training working. I wanted to answer them visually in one place.',
 lessons:'HR data is sensitive and easy to misread, so clear KPIs and consistent breakdowns by department and job role matter more than decoration.',links:[]},
-loan:{tag:'TC-05 · ml / xgboost',title:'Loan Approval Predictor',
+loan:{tag:'TC-05 · ml / xgboost',title:'Loan Approval Predictor',q:{l:'Model accuracy',v:84.44},
 overview:'Developed a loan approval prediction app using XGBoost with 84.44% accuracy, trained on 17 applicant features and 6000+ rows, with a fintech-themed Streamlit interface for a clear, interactive experience.',
 stages:[['data','6000+ rows with 17 applicant features.'],['explore','Pandas, Seaborn and Matplotlib are used to clean and explore the data.'],['xgboost model','An XGBoost model is trained to predict loan approval and reaches 84.44% accuracy.'],['evaluate','scikit-learn is used to measure how well the model predicts approvals.'],['streamlit app','A fintech-themed Streamlit interface lets people try the predictor.']],
 stack:['Python','XGBoost','Streamlit','Pandas','Seaborn','Matplotlib','scikit-learn'],
 why:'Loan screening is slow and manual. I wanted to show how a model can support faster, data-driven decisions, then wrap it in an interface anyone can try.',
 lessons:'Accuracy alone is not the full picture for lending: approving a bad loan and rejecting a good one have different costs, so a real system needs more than one metric and careful review.',
-links:[['live demo ↗','https://loaniq0.streamlit.app/']]}
+links:[['live demo ↗','https://loaniq0.streamlit.app/']]},
+recsys:{tag:'TC-06 · recsys / tf-idf',title:'Digital Content Recommendation Engine',
+overview:'A movie recommendation system built with Python, Pandas and Scikit-learn on 5000+ rows of data. It suggests similar movies based on content similarity, using TF-IDF and cosine similarity scores.',
+stages:[['data','5000+ rows of movie data are loaded and prepared with Pandas.'],['tf-idf','Movie content is turned into TF-IDF vectors with Scikit-learn.'],['similarity','Cosine similarity scores are computed between movies.'],['recommend','The most similar movies are returned as recommendations.'],['streamlit app','A live Streamlit app lets people try the recommender.']],
+stack:['Python','Pandas','Scikit-learn','TF-IDF','Cosine similarity','Streamlit'],
+why:'I wanted to build a recommender from the basics, using content similarity instead of a black box, so I could see exactly why one movie is suggested for another.',
+lessons:'A content-based recommender only knows what is in the data: if movie descriptions are thin, the recommendations are too. It also cannot learn from what people actually liked, which is where other approaches come in.',
+links:[['live demo ↗','https://movies-recommendation-system0.streamlit.app/']]}
 };
+cards.forEach(function(x){var k=x.dataset.case;if(!k||!CASES[k])return;var st=CASES[k].stages,n=st.length;
+x.querySelector('p').insertAdjacentHTML('afterend',`<div class='pl'><div class='plt'>${CASES[k].pl?'Dashboard views · click a view for why':'Pipeline stages · click a stage for why'}</div><div class='mini'>${st.map(function(s,i){return `<button class='mn' data-i='${i}' aria-label='${s[0]}' title='${s[0]}'><i></i></button>`}).join('')}</div></div>`);[].forEach.call(x.querySelectorAll('.mn'),function(m){m.onclick=function(e){e.stopPropagation();openCase(k,x,+m.dataset.i)}});
+var c=CASES[k];
+if(c.q){var v=c.q.v,rt=v>=80?'High':v>=60?'Medium':'Low';x.querySelector('.pl').insertAdjacentHTML('beforebegin',`<div class='qb'><div class='qt'><span>${c.q.l}</span><b>${v}% — ${rt}</b></div><div class='qr'><i class='qm'></i></div></div>`);var mk=x.querySelector('.qm');setTimeout(function(){mk.style.left=v+'%'},700)}
+x.insertAdjacentHTML('beforeend',`<button class='fb' type='button'>▸ view flashcard</button><div class='fc'><b>problem</b>${c.why}<b>approach</b>${c.stages.map(function(s){return s[0]}).join(' → ')}<b>takeaway</b>${c.lessons}</div><div class='lks'>${c.links.map(function(l){return `<a href='${l[1]}' target='_blank' rel='noopener'>${l[0].indexOf('live')===0?'live demo':'source'}</a>`}).join('')}<a href='#' class='oc'>full case</a></div>`);
+var fb=x.querySelector('.fb'),fc=x.querySelector('.fc');
+fb.onclick=function(e){e.stopPropagation();var on=fc.classList.toggle('on');fb.textContent=(on?'▾ hide':'▸ view')+' flashcard'};
+[].forEach.call(x.querySelectorAll('.lks a'),function(a){a.onclick=function(e){e.stopPropagation();if(a.classList.contains('oc')){e.preventDefault();openCase(k,x)}}});
+var nodes=x.querySelectorAll('.mn'),cur=Math.floor(Math.random()*n);
+function show(){[].forEach.call(nodes,function(m,j){m.classList.toggle('on',j===cur)})}
+show();if(rm)return;
+(function hop(){setTimeout(function(){var nx;do{nx=Math.floor(Math.random()*n)}while(nx===cur&&n>1);cur=nx;show();hop()},7000+Math.random()*6000)})()});
 var md=document.createElement('div');md.id='md';md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');md.innerHTML=`<div class='pn'></div>`;document.body.appendChild(md);
 var lastEl=null;
 function closeCase(){md.classList.remove('on');document.body.classList.remove('lock');if(lastEl)lastEl.focus()}
-function openCase(k,t){var c=CASES[k],pn=md.firstChild;lastEl=t;
+function openCase(k,t,i0){var c=CASES[k],pn=md.firstChild;lastEl=t;
 pn.innerHTML=`<div class='hd2'><small>${c.tag}</small><h3 class='mt'>${c.title}</h3><button class='x' aria-label='Close'>×</button></div><div class='bd2'><h4>// overview</h4><p>${c.overview}</p><h4>// ${c.pl||'pipeline — click a stage'}</h4><div class='pipe'>${c.stages.map(function(s,i){return `<button class='st' data-i='${i}'><i></i>${s[0]}</button>`}).join('')}</div><div class='sd' id='sd'></div><h4>// stack</h4><div class='tags'>${c.stack.map(function(s){return `<em class='tg lg'>${s}</em>`}).join('')}</div><h4>// why i built it</h4><p>${c.why}</p><h4>// challenges &amp; lessons</h4><p>${c.lessons}</p><div class='btnrow'>${c.links.map(function(l){return `<a class='btn m' href='${l[1]}' target='_blank' rel='noopener'>${l[0]}</a>`}).join('')}</div></div>`;
 var sts=pn.querySelectorAll('.st'),sd=pn.querySelector('#sd');
 function pick(i){[].forEach.call(sts,function(b,j){b.classList.toggle('on',j===i)});sd.innerHTML=`<b>${c.stages[i][0]}</b> — ${c.stages[i][1]}`}
-[].forEach.call(sts,function(b,i){b.onclick=function(){pick(i)}});pick(0);
+[].forEach.call(sts,function(b,i){b.onclick=function(){pick(i)}});pick(i0||0);
 pn.querySelector('.x').onclick=closeCase;pn.scrollTop=0;
 md.classList.add('on');document.body.classList.add('lock');pn.querySelector('.x').focus()}
 md.onclick=function(e){if(e.target===md)closeCase()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classList.contains('on'))closeCase()});
-var COV=[['core','python_ml',3,'core'],['bi','power_bi_dashboards',2,'applied'],['ui','streamlit_apps',2,'applied'],['nlp','speech_and_text_models',2,'applied'],['ml','tensorflow_lstm',1,'special'],['ml','xgboost_classification',1,'special'],['retrieval','rag_vector_search',1,'special'],['genai','llm_apps_langchain',1,'special'],['data','pandas_eda_viz',1,'special']];
-document.getElementById('cov').innerHTML=COV.map(function(r){var w=r[2]/5*100;return `<div class='cr'><span><i>${r[0]}.</i><span class='n'>${r[1]}</span></span><div class='trk'><div class='fl ${r[3]}' data-w='${w}' style='width:${w}%'></div></div><span class='ct'><b>${r[2]}</b>/5</span></div>`}).join('');
+var COV=[['core','python_ml',4,'core'],['ui','streamlit_apps',3,'applied'],['bi','power_bi_dashboards',2,'applied'],['nlp','speech_and_text_models',2,'applied'],['data','pandas_eda_viz',2,'applied'],['ml','tensorflow_lstm',1,'special'],['ml','xgboost_classification',1,'special'],['recsys','tfidf_cosine_similarity',1,'special'],['retrieval','rag_vector_search',1,'special'],['genai','llm_apps_langchain',1,'special']];
+document.getElementById('cov').innerHTML=COV.map(function(r){var w=r[2]/6*100;return `<div class='cr'><span><i>${r[0]}.</i><span class='n'>${r[1]}</span></span><div class='trk'><div class='fl ${r[3]}' data-w='${w}' style='width:${w}%'></div></div><span class='ct'><b>${r[2]}</b>/6</span></div>`}).join('');
 var S=[['data_analysis',['EDA','ETL','Data Cleaning','Statistics']],['programming',['Python','SQL']],['visualization',['Power BI','Matplotlib','Seaborn']],['ml_and_ai',['Machine Learning','NLP','LLMs','RAG','Generative AI']],['libraries',['NumPy','Pandas','Scikit-learn','TensorFlow']]];
 document.getElementById('sk').innerHTML=S.map(function(s){return '<div class="sk"><span>'+s[0]+'</span><div class="tags">'+s[1].map(function(i){return '<em class="tg">'+i+'</em>'}).join('')+'</div></div>'}).join('');
 function cnt(n){var to=+n.dataset.to,dec=+(n.dataset.dec||0),s=performance.now();(function f(t){var q=Math.min((t-s)/1400,1);n.textContent=(to*(1-Math.pow(1-q,3))).toFixed(dec)+(n.dataset.suf!==undefined?n.dataset.suf:'%');if(q<1)requestAnimationFrame(f)})(s)}

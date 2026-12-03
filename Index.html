@@ -75,6 +75,40 @@ h2{font:400 14px var(--mono);letter-spacing:.07em;margin:0 0 24px;text-transform
 .sum{padding:20px 24px;font:400 13px/2 var(--mono);color:var(--mute);margin-top:10px}.sum b{color:var(--pass)}
 footer{display:flex;gap:24px;flex-wrap:wrap;padding:36px 0 70px;font:400 13px var(--mono)}footer a{color:var(--acc);text-decoration:none}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:1fr}.inc{grid-template-columns:1fr}.sk{grid-template-columns:1fr}.sub br{display:none}.w{padding:0 18px}}
+#md{position:fixed;inset:0;z-index:90;display:flex;justify-content:center;background:rgba(5,6,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+#md.on{opacity:1;pointer-events:auto}
+#md .pn{width:min(640px,100%);height:100%;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(26px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+#md.on .pn{transform:none}
+.pn .hd2{position:sticky;top:0;z-index:2;background:var(--panel);padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.pn .hd2 small{display:block;font:400 12px var(--mono);color:var(--mute);margin-bottom:6px}
+.pn .mt{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:0;padding-right:40px;line-height:1.25}
+.pn .x{position:absolute;top:16px;right:18px;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--mute);font:18px/1 var(--mono);cursor:pointer}
+.pn .x:hover{color:var(--text);border-color:var(--acc)}
+.pn .bd2{padding:4px 24px 44px}
+.pn h4{font:400 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:28px 0 12px}
+.pn p{color:var(--mute);font-size:15px;line-height:1.8;margin:0}
+.pipe{position:relative;display:flex;justify-content:space-between;margin-top:8px}
+.pipe:before{content:'';position:absolute;left:0;right:0;top:7px;border-top:1px dashed #2c303b}
+.st{position:relative;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;flex:1;color:var(--mute);font:400 12px var(--mono);padding:0}
+.st i{width:14px;height:14px;border-radius:4px;border:1px solid #333847;background:var(--bg);transition:.2s}
+.st:hover i{border-color:var(--pass)}
+.st.on{color:var(--pass)}.st.on i{background:var(--pass);border-color:var(--pass);box-shadow:0 0 12px rgba(82,211,148,.5)}
+.sd{margin-top:18px;border:1px solid var(--line);border-left:2px solid var(--pass);background:rgba(255,255,255,.02);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.65;color:var(--mute)}.sd b{color:var(--text);font:700 14px var(--mono)}
+.tg.lg{font-size:12.5px;padding:6px 14px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 13px var(--mono);color:var(--mute);margin:-4px 0 22px}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.sq{width:8px;height:8px;border-radius:2px;display:inline-block}
+.sq.core,.cov .fl.core{background:#6fd69b}.sq.applied,.cov .fl.applied{background:#6d7bf2}.sq.special,.cov .fl.special{background:#e8b84b}
+.cov{overflow:hidden}
+.cr{display:grid;grid-template-columns:minmax(200px,270px) 1fr 56px;gap:18px;align-items:center;min-height:50px;padding:0 23px;border-bottom:1px solid var(--line);font:400 14px var(--mono)}
+.cr:last-child{border-bottom:0}
+.cr i{font-style:normal;color:var(--mute)}.cr .n{color:var(--text)}
+.cov .trk{height:6px;border-radius:3px}.cov .fl{border-radius:3px}
+.cr .ct{text-align:right;color:var(--mute)}.cr .ct b{color:var(--text);font-weight:700}
+@media (max-width:700px){.cr{grid-template-columns:1fr 44px;padding:10px 16px;gap:8px}.cr .trk{grid-column:1/3;order:3}}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+body.lock{overflow:hidden}
+.tc[data-case]:after{content:'view full case →';display:block;margin-top:14px;font:400 12px var(--mono);color:var(--acc)}
 #boot{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
 #boot .bl{width:min(640px,calc(100vw - 36px));min-height:133px;font:400 14px/26.5px var(--mono);color:#9a9ea8;white-space:pre;overflow:hidden}
 #boot span{color:#4fd9a0}
@@ -121,14 +155,14 @@ body.booting .w,body.booting .glow{opacity:0}
 <section class="sec" id="cases" style="padding-top:55px">
 <h2>Test cases <small>5 of 5 projects · click a card for the full case</small></h2>
 <div class="grid" id="grid">
-<article class="card tc" data-t="rag llms llm langchain chromadb whisper genai python">
+<article class="card tc" data-case="video" data-t="rag llms llm langchain chromadb whisper genai python">
 <div class="h"><span>TC-01 · rag / genai</span><span class="bd live">github</span></div>
 <h3>AI Video Assistant</h3>
 <p>Built an AI Video Assistant for transcription, summarization, and meeting insights using Whisper, LangChain &amp; Mistral AI. Features RAG-based semantic search with ChromaDB and multilingual support.</p>
 <div class="tags"><em class="tg">Python</em><em class="tg">Whisper</em><em class="tg">LangChain</em><em class="tg">RAG</em><em class="tg">ChromaDB</em><em class="tg">HuggingFace</em><em class="tg">yt-dlp</em><em class="tg">pydub</em></div>
 <div class="more"><div><div class="log"><b>Transcribe → summarize → search.</b><br>Whisper transcribes the audio, Mistral AI summarizes it and pulls out meeting insights, and ChromaDB powers semantic search over the transcript.<div class="lk"><a href="https://github.com/vishalsinghhere/AI-Video-Assistant-With-RAG" target="_blank" rel="noopener">github · source ↗</a></div></div></div></div>
 </article>
-<article class="card tc" data-t="power bi dashboard analytics marketing forecasting">
+<article class="card tc" data-case="marketing" data-t="power bi dashboard analytics marketing forecasting">
 <div class="h"><span>TC-02 · analytics / power bi</span><span class="bd bench">built</span></div>
 <h3>Advanced Marketing Performance &amp; Customer Analytics Dashboard</h3>
 <p>Built 3 interactive Power BI dashboards analyzing 119M+ revenue, 34M+ clicks &amp; 4M+ conversions. Features forecasting charts, KPI cards, ROI analysis, and drill-down filters by campaign, device, and gender.</p>
@@ -136,7 +170,7 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="tags" style="margin-top:14px"><em class="tg">Power BI</em><em class="tg">Financial Impact &amp; Forecast</em><em class="tg">Marketing Performance Dashboard</em><em class="tg">Campaign Performance Overview</em><em class="tg">Customer Behavior &amp; Engagement</em></div>
 <div class="more"><div><div class="log"><b>3 interactive dashboards</b> with forecasting charts, KPI cards and ROI analysis, plus drill-down filters by campaign, device, and gender.</div></div></div>
 </article>
-<article class="card tc" data-t="nlp lstm tensorflow python streamlit machine learning">
+<article class="card tc" data-case="nextword" data-t="nlp lstm tensorflow python streamlit machine learning">
 <div class="h"><span>TC-03 · nlp / lstm</span><span class="bd bench">built</span></div>
 <h3>Next Word Prediction using LSTM</h3>
 <p>Built an LSTM-based Next Word Prediction model using TensorFlow and NLP techniques on 3000+ rows of data. Designed an interactive Streamlit app to generate real-time predictions from user input.</p>
@@ -144,7 +178,7 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="tags" style="margin-top:14px"><em class="tg">Python</em><em class="tg">TensorFlow</em><em class="tg">LSTM</em><em class="tg">NLP</em><em class="tg">Streamlit</em></div>
 <div class="more"><div><div class="log"><b>Real-time predictions</b> from user input through an interactive Streamlit app.</div></div></div>
 </article>
-<article class="card tc" data-t="power bi hr analytics business intelligence dashboard kpi">
+<article class="card tc" data-case="hr" data-t="power bi hr analytics business intelligence dashboard kpi">
 <div class="h"><span>TC-04 · analytics / power bi</span><span class="bd bench">built</span></div>
 <h3>HR Analytics &amp; Workforce Insights Dashboard</h3>
 <p>Built 2 interactive HR Analytics dashboards analyzing 2.8K+ employees with KPIs on salary distribution, attrition trends, training outcomes, and workforce diversity across departments and job roles.</p>
@@ -152,7 +186,7 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="tags" style="margin-top:14px"><em class="tg">Power BI</em><em class="tg">HR Analytics</em><em class="tg">Business Intelligence</em><em class="tg">KPI Analysis</em><em class="tg">Data Visualization</em><em class="tg">Data Analysis</em></div>
 <div class="more"><div><div class="log"><b>KPIs across salary, attrition, training and diversity</b>, broken down by department and job role.</div></div></div>
 </article>
-<article class="card tc" data-t="xgboost ml machine learning loan python streamlit scikit-learn">
+<article class="card tc" data-case="loan" data-t="xgboost ml machine learning loan python streamlit scikit-learn">
 <div class="h"><span>TC-05 · ml / xgboost</span><span class="bd live">live</span></div>
 <h3>Loan Approval Predictor</h3>
 <p>Developed a loan approval prediction app using XGBoost with 84.44% accuracy, trained on 17 applicant features and 6000+ rows. Features a fintech-themed Streamlit interface for a clear, interactive experience.</p>
@@ -168,6 +202,12 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="inc"><span class="i">EXP-01</span><div><b>Data Analytics Intern · TechXoetic</b><p>Sep 2025 – Nov 2025. Built 10+ Power BI dashboards on customer behavior and financial trends, built 3+ Microsoft Copilot Studio chatbots to automate customer queries, automated routine data tasks, and joined client presentations and requirement-gathering sessions.</p></div><span class="s">done</span></div>
 <div class="inc"><span class="i">EXP-02</span><div><b>Data Analytics Intern · TechXoetic</b><p>Jun 2025 – Jul 2025. Designed and developed Power BI dashboards analyzing customer behavior and financial impact.</p></div><span class="s">done</span></div>
 <div class="inc"><span class="i">EDU-01</span><div><b>Bachelor of Computer Application</b><p>Poornima University, Jaipur · Aug 2023 – May 2026.</p></div><span class="s">done</span></div>
+</section>
+<hr>
+<section class="sec">
+<h2>Skill coverage <small>capability usage across 5 projects</small></h2>
+<div class="leg"><span><i class="sq core"></i>core — used in most of my work</span><span><i class="sq applied"></i>applied — recurring, project-proven</span><span><i class="sq special"></i>specialized — deliberate deep focus</span></div>
+<div class="card cov" id="cov"></div>
 </section>
 <hr>
 <section class="sec">
@@ -197,11 +237,58 @@ var ph=['show me projects with RAG, LLMs and semantic search','which projects us
 if(rm){ty.textContent=ph[0]}else{var p=0,c=0,d=1;(function t(){var s=ph[p];c+=d;ty.textContent=s.slice(0,c);
 if(d===1&&c===s.length){d=-1;return void setTimeout(t,3500)}if(d===-1&&c===0){d=1;p=(p+1)%ph.length}setTimeout(t,d===1?40:14)})()}
 var cards=[].slice.call(document.querySelectorAll('.tc'));
-cards.forEach(function(x){x.onclick=function(){x.classList.toggle('open')};[].forEach.call(x.querySelectorAll('a'),function(a){a.onclick=function(e){e.stopPropagation()}})});
+cards.forEach(function(x){x.onclick=function(){var k=x.dataset.case;if(k&&CASES[k])openCase(k,x);else x.classList.toggle('open')};x.setAttribute('tabindex','0');x.onkeydown=function(e){if(e.key==='Enter'&&e.target===x)x.click()};[].forEach.call(x.querySelectorAll('a'),function(a){a.onclick=function(e){e.stopPropagation()}})});
 var ch=document.getElementById('chips'),cur='';
 ['Python','RAG LLMs','NLP','Machine Learning','Power BI','XGBoost'].forEach(function(n){var b=document.createElement('button');b.className='chip';b.textContent=n;
 b.onclick=function(){cur=cur===n?'':n;[].forEach.call(ch.children,function(k){k.classList.toggle('on',k.textContent===cur)});
 var w=cur.toLowerCase().split(' ');cards.forEach(function(x){x.hidden=cur&&!w.some(function(a){return x.dataset.t.indexOf(a)>-1})})};ch.appendChild(b)});
+var CASES={video:{tag:'TC-01 · rag / genai',title:'AI Video Assistant',
+overview:'An AI assistant that turns a video or meeting recording into a transcript, a summary and meeting insights, using Whisper, LangChain and Mistral AI. RAG-based semantic search over the transcript with ChromaDB lets you ask questions and find the right moment, with multilingual support.',
+stages:[['downloader','yt-dlp fetches the video or audio from a link, so the pipeline can start from a single URL.'],['audio prep','pydub converts and prepares the audio so it is ready for transcription.'],['transcriber','Whisper turns the speech into text and supports multiple languages.'],['summarizer','LangChain with Mistral AI summarizes the transcript and pulls out meeting insights.'],['retriever','The transcript is embedded and stored in ChromaDB so RAG-based semantic search can find the right passages when you ask a question.']],
+stack:['Python','Whisper','LangChain','Mistral AI','RAG','ChromaDB','HuggingFace','yt-dlp','pydub'],
+why:'Long videos and meetings are hard to revisit. I wanted one tool that turns a recording into a transcript, a summary and searchable answers, so you do not have to re-watch everything.',
+lessons:'Search quality depends on the transcript underneath it, so transcription accuracy and how the text is split into chunks matter as much as the model. Supporting multiple languages also meant testing beyond English audio.',
+links:[['github · source ↗','https://github.com/vishalsinghhere/AI-Video-Assistant-With-RAG']]},
+marketing:{tag:'TC-02 · analytics / power bi',title:'Advanced Marketing Performance &amp; Customer Analytics Dashboard',pl:'dashboards — click a view',
+overview:'Built 3 interactive Power BI dashboards analyzing 119M+ revenue, 34M+ clicks and 4M+ conversions. They include forecasting charts, KPI cards, ROI analysis, and drill-down filters by campaign, device, and gender.',
+stages:[['financial impact','Financial Impact and Forecast: forecasting charts and ROI analysis on the 119M+ revenue analyzed.'],['marketing performance','Marketing Performance Dashboard: KPI cards that track results across 34M+ clicks and 4M+ conversions.'],['campaign overview','Campaign Performance Overview: compare campaigns and drill down with filters.'],['customer behavior','Customer Behavior and Engagement: see how customers engage, filtered by device and gender.']],
+stack:['Power BI','KPI cards','Forecasting charts','ROI analysis','Drill-down filters'],
+why:'Marketing teams need to see where spend turns into revenue. I wanted dashboards that answer that quickly, from the big KPIs down to a single campaign, device or customer group.',
+lessons:'A good dashboard is about the questions it answers, not the number of charts. Keeping KPI cards on top and letting people drill down by campaign, device and gender keeps the story clear for non-technical users.',links:[]},
+nextword:{tag:'TC-03 · nlp / lstm',title:'Next Word Prediction using LSTM',
+overview:'Built an LSTM-based Next Word Prediction model using TensorFlow and NLP techniques on 3000+ rows of data, with an interactive Streamlit app that generates real-time predictions from user input.',
+stages:[['text prep','The text is cleaned and turned into training sequences from 3000+ rows of data.'],['lstm model','A TensorFlow LSTM learns to predict the next word from the words before it.'],['prediction','Given the user input, the model returns likely next words based on context.'],['streamlit app','An interactive Streamlit app shows the predictions in real time.']],
+stack:['Python','TensorFlow','LSTM','NLP','Streamlit'],
+why:'I wanted to understand how language models predict text from first principles, then put a model in front of people with a simple app instead of leaving it in a notebook.',
+lessons:'Sequence models are sensitive to how the text is prepared: the way sentences are split into input and output sequences shapes everything the LSTM can learn. A small dataset also limits how general the suggestions can be.',links:[]},
+hr:{tag:'TC-04 · analytics / power bi',title:'HR Analytics &amp; Workforce Insights Dashboard',pl:'dashboards — click a KPI',
+overview:'Built 2 interactive HR Analytics dashboards analyzing 2.8K+ employees, with KPIs on salary distribution, attrition trends, training outcomes, and workforce diversity across departments and job roles.',
+stages:[['salary','Salary distribution KPIs across departments and job roles.'],['attrition','Attrition trends that show where and when people leave.'],['training','Training outcomes across the workforce.'],['diversity','Workforce diversity across departments and job roles.']],
+stack:['Power BI','HR Analytics','Business Intelligence','KPI Analysis','Data Visualization','Data Analysis'],
+why:'HR data holds questions leaders actually ask: who is leaving, is pay fair, is training working. I wanted to answer them visually in one place.',
+lessons:'HR data is sensitive and easy to misread, so clear KPIs and consistent breakdowns by department and job role matter more than decoration.',links:[]},
+loan:{tag:'TC-05 · ml / xgboost',title:'Loan Approval Predictor',
+overview:'Developed a loan approval prediction app using XGBoost with 84.44% accuracy, trained on 17 applicant features and 6000+ rows, with a fintech-themed Streamlit interface for a clear, interactive experience.',
+stages:[['data','6000+ rows with 17 applicant features.'],['explore','Pandas, Seaborn and Matplotlib are used to clean and explore the data.'],['xgboost model','An XGBoost model is trained to predict loan approval and reaches 84.44% accuracy.'],['evaluate','scikit-learn is used to measure how well the model predicts approvals.'],['streamlit app','A fintech-themed Streamlit interface lets people try the predictor.']],
+stack:['Python','XGBoost','Streamlit','Pandas','Seaborn','Matplotlib','scikit-learn'],
+why:'Loan screening is slow and manual. I wanted to show how a model can support faster, data-driven decisions, then wrap it in an interface anyone can try.',
+lessons:'Accuracy alone is not the full picture for lending: approving a bad loan and rejecting a good one have different costs, so a real system needs more than one metric and careful review.',
+links:[['live demo ↗','https://loaniq0.streamlit.app/']]}
+};
+var md=document.createElement('div');md.id='md';md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');md.innerHTML=`<div class='pn'></div>`;document.body.appendChild(md);
+var lastEl=null;
+function closeCase(){md.classList.remove('on');document.body.classList.remove('lock');if(lastEl)lastEl.focus()}
+function openCase(k,t){var c=CASES[k],pn=md.firstChild;lastEl=t;
+pn.innerHTML=`<div class='hd2'><small>${c.tag}</small><h3 class='mt'>${c.title}</h3><button class='x' aria-label='Close'>×</button></div><div class='bd2'><h4>// overview</h4><p>${c.overview}</p><h4>// ${c.pl||'pipeline — click a stage'}</h4><div class='pipe'>${c.stages.map(function(s,i){return `<button class='st' data-i='${i}'><i></i>${s[0]}</button>`}).join('')}</div><div class='sd' id='sd'></div><h4>// stack</h4><div class='tags'>${c.stack.map(function(s){return `<em class='tg lg'>${s}</em>`}).join('')}</div><h4>// why i built it</h4><p>${c.why}</p><h4>// challenges &amp; lessons</h4><p>${c.lessons}</p><div class='btnrow'>${c.links.map(function(l){return `<a class='btn m' href='${l[1]}' target='_blank' rel='noopener'>${l[0]}</a>`}).join('')}</div></div>`;
+var sts=pn.querySelectorAll('.st'),sd=pn.querySelector('#sd');
+function pick(i){[].forEach.call(sts,function(b,j){b.classList.toggle('on',j===i)});sd.innerHTML=`<b>${c.stages[i][0]}</b> — ${c.stages[i][1]}`}
+[].forEach.call(sts,function(b,i){b.onclick=function(){pick(i)}});pick(0);
+pn.querySelector('.x').onclick=closeCase;pn.scrollTop=0;
+md.classList.add('on');document.body.classList.add('lock');pn.querySelector('.x').focus()}
+md.onclick=function(e){if(e.target===md)closeCase()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classList.contains('on'))closeCase()});
+var COV=[['core','python_ml',3,'core'],['bi','power_bi_dashboards',2,'applied'],['ui','streamlit_apps',2,'applied'],['nlp','speech_and_text_models',2,'applied'],['ml','tensorflow_lstm',1,'special'],['ml','xgboost_classification',1,'special'],['retrieval','rag_vector_search',1,'special'],['genai','llm_apps_langchain',1,'special'],['data','pandas_eda_viz',1,'special']];
+document.getElementById('cov').innerHTML=COV.map(function(r){var w=r[2]/5*100;return `<div class='cr'><span><i>${r[0]}.</i><span class='n'>${r[1]}</span></span><div class='trk'><div class='fl ${r[3]}' data-w='${w}' style='width:${w}%'></div></div><span class='ct'><b>${r[2]}</b>/5</span></div>`}).join('');
 var S=[['data_analysis',['EDA','ETL','Data Cleaning','Statistics']],['programming',['Python','SQL']],['visualization',['Power BI','Matplotlib','Seaborn']],['ml_and_ai',['Machine Learning','NLP','LLMs','RAG','Generative AI']],['libraries',['NumPy','Pandas','Scikit-learn','TensorFlow']]];
 document.getElementById('sk').innerHTML=S.map(function(s){return '<div class="sk"><span>'+s[0]+'</span><div class="tags">'+s[1].map(function(i){return '<em class="tg">'+i+'</em>'}).join('')+'</div></div>'}).join('');
 function cnt(n){var to=+n.dataset.to,dec=+(n.dataset.dec||0),s=performance.now();(function f(t){var q=Math.min((t-s)/1400,1);n.textContent=(to*(1-Math.pow(1-q,3))).toFixed(dec)+(n.dataset.suf!==undefined?n.dataset.suf:'%');if(q<1)requestAnimationFrame(f)})(s)}

@@ -147,6 +147,20 @@ footer{display:flex;gap:24px;flex-wrap:wrap;padding:36px 0 70px;font:400 13px va
 .lks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .lks a{font:400 13.5px var(--mono);color:#a3a7b3;text-decoration:none;border-bottom:1px solid #3a3e4a;padding-bottom:1px;transition:.15s}
 .lks a:hover{color:var(--text);border-color:var(--acc)}
+.flow{padding:16px 12px;overflow-x:auto;background:var(--panel)}
+.flow svg{display:block;min-width:640px;width:100%;max-width:840px;margin:0 auto;height:auto}
+.flow .ln{fill:none;stroke:#5a5f6d;stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.8}
+.flow .ln.h{stroke:var(--pass);opacity:1}
+.flow .fn rect,.flow .fc rect{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.flow .fn text,.flow .fc text{fill:var(--mute);font:12px var(--mono)}
+.flow .fc rect{stroke:#3a3e4a}.flow .fc text{fill:var(--text)}.flow .fc circle{fill:var(--pass)}
+.flow .fc{display:inline;margin:0;padding:0;border:0;border-radius:0;color:inherit}
+.flow .fc text{font-size:14px}.flow .fc rect{animation:bp 2.4s ease-in-out infinite}
+@keyframes bp{0%,100%{stroke:#3a3e4a}50%{stroke:#6c7282}}
+.flow .hl rect{fill:var(--pass);stroke:rgba(82,211,148,.35);stroke-width:5}
+.flow .hl text{fill:#07140d;font-weight:700}
+.flow .dot{fill:var(--text)}.flow .dot.h{fill:var(--pass)}
+.flowcap{margin:14px 4px 2px;font:400 12.5px var(--mono);color:var(--mute);text-align:center}
 body.lock{overflow:hidden}
 .tc[data-case]:after{content:'view full case →';display:block;margin-top:14px;font:400 12px var(--mono);color:var(--acc)}
 #boot{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
@@ -191,6 +205,9 @@ body.booting .w,body.booting .glow{opacity:0}
 <div class="q"><span>query&gt;</span> <em id="ty" style="font-style:normal"></em><u></u></div>
 <div class="chips" id="chips"></div>
 </section>
+<hr>
+<section class="sec"><h2>AI INNOVATOR</h2>
+<div class="card flow"><div id="flow"></div></div></section>
 <hr>
 <section class="sec" id="cases" style="padding-top:55px">
 <h2>Test cases <small>6 of 6 projects · click a card for the full case</small></h2>
@@ -353,6 +370,13 @@ pn.querySelector('.x').onclick=closeCase;pn.scrollTop=0;
 md.classList.add('on');document.body.classList.add('lock');pn.querySelector('.x').focus()}
 md.onclick=function(e){if(e.target===md)closeCase()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classList.contains('on'))closeCase()});
+(function(){var cy=190,src=[['ETL Pipelines',40],['Feature Engineering',100],['Deep Learning',160],['NLP & Transformers',220],['Vector Databases',280],['Data Orchestration',340]],out=[['Predictive Analytics',100],['RAG Architecture / LLMs',190],['MLOps & Deployment',280,1]],g='',n='',d='';
+function nw(t){return Math.round(t.length*7.3+24)}
+function dots(p,dur,hl,k){var o='';for(var i=0;i<2;i++){var b=-(dur*(i/2+0.1+((k*0.37)%1)*0.35));for(var j=0;j<3;j++){o+=`<rect class='dot${hl?' h':''}' x='-2' y='-2' width='4' height='4' opacity='${(1-j*0.3).toFixed(1)}'><animateMotion dur='${dur}s' begin='${(b+j*0.07).toFixed(2)}s' repeatCount='indefinite' path='${p}'/></rect>`}}return o}
+src.forEach(function(s,k){var y=s[1],w=nw(s[0]),x=250-w,p=`M252 ${y} C 330 ${y},335 ${cy},392 ${cy}`;g+=`<path class='ln' d='${p}'/>`;n+=`<g class='fn'><rect x='${x}' y='${y-14}' width='${w}' height='28' rx='6'/><text x='${x+w/2}' y='${y+4}' text-anchor='middle'>${s[0].replace(/&/g,'&amp;')}</text></g>`;d+=dots(p,3.4+(k%3)*0.5,0,k)});
+out.forEach(function(o,k){var y=o[1],w=nw(o[0]),p=`M544 ${cy} C 600 ${cy},600 ${y},650 ${y}`;g+=`<path class='ln${o[2]?' h':''}' d='${p}'/>`;n+=`<g class='fn${o[2]?' hl':''}'><rect x='650' y='${y-14}' width='${w}' height='28' rx='6'/><text x='${650+w/2}' y='${y+4}' text-anchor='middle'>${o[0].replace(/&/g,'&amp;')}</text></g>`;d+=dots(p,3+k*0.4,o[2],k+6)});
+n+=`<g class='fc'><rect x='392' y='171' width='152' height='38' rx='10'/><circle cx='413' cy='190' r='9' opacity='.28'>${rm?'':`<animate attributeName='r' values='6;11;6' dur='2.4s' repeatCount='indefinite'/><animate attributeName='opacity' values='.4;.08;.4' dur='2.4s' repeatCount='indefinite'/>`}</circle><circle cx='413' cy='190' r='4.5'/><text x='428' y='195'>AI INNOVATOR</text></g>`;d+=dots('M318 190 L392 190',1.6,0,11)+dots('M544 190 L622 190',1.6,0,12);
+document.getElementById('flow').innerHTML=`<svg viewBox='0 0 900 380' role='img' aria-label='Skills flow through AI INNOVATOR into predictive analytics, RAG architecture and MLOps and deployment'>${g}${n}${rm?'':d}</svg>`})();
 var COV=[['core','python_ml',4,'core'],['ui','streamlit_apps',3,'applied'],['bi','power_bi_dashboards',2,'applied'],['nlp','speech_and_text_models',2,'applied'],['data','pandas_eda_viz',2,'applied'],['ml','tensorflow_lstm',1,'special'],['ml','xgboost_classification',1,'special'],['recsys','tfidf_cosine_similarity',1,'special'],['retrieval','rag_vector_search',1,'special'],['genai','llm_apps_langchain',1,'special']];
 document.getElementById('cov').innerHTML=COV.map(function(r){var w=r[2]/6*100;return `<div class='cr'><span><i>${r[0]}.</i><span class='n'>${r[1]}</span></span><div class='trk'><div class='fl ${r[3]}' data-w='${w}' style='width:${w}%'></div></div><span class='ct'><b>${r[2]}</b>/6</span></div>`}).join('');
 var S=[['data_analysis',['EDA','ETL','Data Cleaning','Statistics']],['programming',['Python','SQL']],['visualization',['Power BI','Matplotlib','Seaborn']],['ml_and_ai',['Machine Learning','NLP','LLMs','RAG','Generative AI']],['libraries',['NumPy','Pandas','Scikit-learn','TensorFlow']]];

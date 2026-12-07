@@ -22,5 +22,7 @@ jobs:
       - name: Docker Build and Push
         uses: docker/build-push-action@v7
         with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/portfoliom-fe-main:latest
